@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FLYONE — Futebol 7</title>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#020a22;--bg2:#06133a;--card:#0a1a4a;--line:#14306e;--blue:#0a84ff;--cyan:#4de8ff;--text:#eaf2ff;--mute:#8fa6d6;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:calc(70px + env(safe-area-inset-top,0px))}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 Inter,system-ui,sans-serif}
+h1,h2,h3,.disp{font-family:'Chakra Petch',Inter,sans-serif;text-transform:uppercase;letter-spacing:.04em;margin:0}
+a{color:inherit;text-decoration:none;cursor:pointer}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rgba(2,10,34,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:rgba(2,10,34,.9);z-index:21}
+nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font:700 18px 'Chakra Petch';letter-spacing:.2em}
+.brand svg{width:36px;height:30px}
+.links{display:flex;gap:22px;font-size:14px;color:var(--mute);align-items:center}
+.links a:hover,.links a.on{color:var(--cyan)}
+.btn{display:inline-block;padding:12px 26px;border:0;border-radius:4px;background:linear-gradient(135deg,var(--cyan),var(--blue));color:#001030;font:700 15px 'Chakra Petch';text-transform:uppercase;letter-spacing:.08em;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%);cursor:pointer}
+.btn.ghost{background:none;border:1px solid var(--blue);color:var(--text);clip-path:none}
+.btn.wa{background:linear-gradient(135deg,#3be67a,#12a150)}
+/* hero */
+.hero{position:relative;text-align:center;padding:56px 0 70px;overflow:hidden;background:radial-gradient(ellipse at 50% 20%,#0d2f8a 0,transparent 62%)}
+.stage{position:relative;width:min(420px,86vw);margin:0 auto}
+.stage .ring{position:absolute;inset:-6% -2%;border-radius:50%;border:1px solid rgba(77,232,255,.25);animation:spin 18s linear infinite;border-top-color:var(--cyan);border-right-color:transparent}
+.stage .ring.r2{inset:4% 8%;border-color:rgba(10,132,255,.3);border-bottom-color:var(--blue);border-left-color:transparent;animation-duration:26s;animation-direction:reverse}
+.stage svg{position:relative;width:100%;height:auto;filter:drop-shadow(0 0 36px rgba(10,132,255,.65));animation:fly 5s ease-in-out infinite}
+.stage .sweep{position:absolute;inset:0;background:linear-gradient(110deg,transparent 40%,rgba(255,255,255,.55) 50%,transparent 60%);mix-blend-mode:overlay;animation:sweep 4.5s ease-in-out infinite;-webkit-mask:url(#none);pointer-events:none}
+.speed{position:absolute;left:0;right:0;top:0;bottom:0;pointer-events:none}
+.speed i{position:absolute;height:2px;width:90px;background:linear-gradient(90deg,transparent,var(--cyan));opacity:0;animation:zoom 3s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes fly{50%{transform:translateY(-10px) rotate(-1deg)}}
+@keyframes sweep{0%,30%{transform:translateX(-100%)}70%,100%{transform:translateX(100%)}}
+@keyframes zoom{0%{transform:translateX(120px);opacity:0}20%{opacity:.8}100%{transform:translateX(-260px);opacity:0}}
+.hero h1{font-size:clamp(44px,10vw,92px);letter-spacing:.3em;margin:18px 0 0 .3em;line-height:1}
+.hero h1 span{color:var(--blue)}
+.badge{display:inline-block;margin-top:14px;padding:4px 16px;border:1px solid var(--cyan);color:var(--cyan);font:600 13px 'Chakra Petch';letter-spacing:.35em}
+.hero p{color:var(--mute);max-width:520px;margin:16px auto 28px}
+.cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+section{padding:60px 0}
+.alt{background:var(--bg2)}
+.tag{color:var(--cyan);font:600 13px 'Chakra Petch';letter-spacing:.3em;text-transform:uppercase}
+h2{font-size:clamp(28px,5vw,40px);margin:6px 0 26px}
+.match{background:linear-gradient(135deg,var(--card),#071340);border:1px solid var(--line);border-radius:10px;padding:28px;text-align:center}
+.teams{display:grid;grid-template-columns:1fr auto 1fr;gap:16px;align-items:center}
+.teams .t{font:700 24px 'Chakra Petch';letter-spacing:.1em}
+.teams .vs{color:var(--cyan);font:700 14px 'Chakra Petch'}
+.info{color:var(--mute);margin:10px 0 22px;font-size:14px}
+.cd{display:flex;gap:12px;justify-content:center}
+.cd div{min-width:74px;padding:12px 6px;background:rgba(2,10,34,.6);border:1px solid var(--line);border-radius:8px}
+.cd b{display:block;font:700 34px/1 'Chakra Petch';color:var(--cyan)}
+.cd small{color:var(--mute);font-size:11px;letter-spacing:.15em;text-transform:uppercase}
+.live{font:700 22px 'Chakra Petch';color:var(--cyan);letter-spacing:.1em}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px}
+.pc{position:relative;overflow:hidden;background:var(--card);border:1px solid var(--line);border-radius:10px;transition:.2s}
+.pc:hover{border-color:var(--blue);transform:translateY(-4px)}
+.ph{aspect-ratio:4/5;background:radial-gradient(circle at 50% 30%,#123a9a,var(--card));display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.ph img{width:100%;height:100%;object-fit:cover}
+.ph .big{position:absolute;font:700 120px/1 'Chakra Petch';color:rgba(77,232,255,.12);right:8px;bottom:-6px}
+.ph svg{width:55%;opacity:.35}
+.pi{padding:14px 16px}
+.pi .n{font:700 14px 'Chakra Petch';color:var(--cyan);letter-spacing:.1em}
+.pi h3{font-size:17px}
+.pi p{margin:0;color:var(--mute);font-size:13px}
+.prof{display:grid;grid-template-columns:minmax(0,360px) 1fr;gap:32px;align-items:start}
+.prof .ph{border-radius:12px;border:1px solid var(--line);aspect-ratio:4/5}
+.prof h1{font-size:clamp(30px,6vw,52px);line-height:1.05}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0}
+.stats div{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px;text-align:center}
+.stats b{display:block;font:700 22px 'Chakra Petch';color:var(--cyan)}
+.stats small{color:var(--mute);font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:14px}
+.gal img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
+.back{color:var(--mute);font-size:14px;display:inline-block;margin-bottom:18px}
+.nav2{display:flex;justify-content:space-between;margin-top:36px;color:var(--mute);font-size:14px}
+input,textarea,select{background:#06133a;border:1px solid var(--line);color:var(--text);padding:10px;border-radius:6px;font:inherit;width:100%}
+.ed{display:grid;gap:10px;margin:14px 0;padding:16px;border:1px dashed var(--cyan);border-radius:10px}
+.ed label{font-size:12px;color:var(--cyan);letter-spacing:.1em;text-transform:uppercase}
+#editbtn{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:30;display:none}
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--mute);font-size:14px;text-align:center}
+@media(max-width:700px){.links .hide{display:none}.teams{grid-template-columns:1fr}.prof{grid-template-columns:1fr}.cd div{min-width:62px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<linearGradient id="g" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#0a3cff"/><stop offset=".55" stop-color="#0aa0ff"/><stop offset="1" stop-color="#4de8ff"/></linearGradient>
+<symbol id="mark" viewBox="320 270 740 540"><g fill="url(#g)">
+<path d="M350 678 L380 512 C395 430 440 392 515 380 C720 360 900 330 1055 277 C1000 360 960 392 905 405 C780 435 650 455 525 468 C450 480 400 580 350 678Z"/>
+<path d="M325 786 C370 700 420 600 465 550 C485 530 505 527 525 525 C580 520 640 512 695 504 C670 540 640 575 612 603 L525 613 C505 618 495 630 490 640 L433 770Z"/>
+<path d="M598 656 L648 648 L643 800 L738 778 L741 586 C790 572 830 558 855 545 C900 520 930 480 955 432 C880 460 810 480 728 498 C690 560 645 620 598 656Z"/></g>
+<path d="M515 380 C720 360 900 330 1055 277 C900 345 720 372 515 392Z" fill="#fff" opacity=".35"/></symbol></defs></svg>
+
+<header><div class="wrap"><nav>
+<a href="#inicio" class="brand"><svg><use href="#mark"/></svg>FLYONE</a>
+<div class="links"><a href="#inicio" id="l-inicio" class="hide">Início</a><a href="#plantel" id="l-plantel">Plantel</a>
+<a class="btn" style="padding:8px 18px;font-size:13px" href="https://wa.me/244925603763?text=Ol%C3%A1%20FLYONE!" target="_blank" rel="noopener">Contacto</a></div>
+</nav></div></header>
+
+<main id="app"></main>
+<footer><div class="wrap">© 2026 FLYONE · Futebol 7</div></footer>
+<button class="btn ghost" id="editbtn">✎ Modo editor</button>
+
+<script>
+// ====== DADOS PADRÃO (editáveis pelo modo editor ou pedindo ao Claude) ======
+const DEFAULT_MATCH={opp:"Adversário FC",venue:"Campo a definir",when:"2026-12-05T16:00",home:true};
+const DEFAULT_PLAYERS=[
+[16,"Zacarias"],[4,"A. Nioka"],[5,"Adolfo Figueiredo"],[19,"Dennis Zage"],[18,"Luís Vagner"],[11,"C. Pontes"],
+[2,"José Kinanvuidi"],[9,"Tiago Costa"],[10,"Eduardo Soares"],[7,"Mateus Dos Santos"],[20,"Edson Santo"],[8,"Flávio Hebo"],[6,"David Quing"]
+].map(([n,name])=>({num:n,name,pos:"",age:"",foot:"",bio:"",photo:"",gallery:[]}));
+const WA="https://wa.me/244925603763?text=Ol%C3%A1%20FLYONE!";
+
+let match={...DEFAULT_MATCH},players=DEFAULT_PLAYERS.map(p=>({...p})),db=null,assets=null,editor=false,editing=false,timer=null;
+const $=s=>document.querySelector(s),app=$("#app");
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const byNum=n=>players.find(p=>p.num==n);
+const sorted=()=>[...players].sort((a,b)=>a.num-b.num);
+const mark=c=>`<svg class="${c||""}" viewBox="320 270 740 540"><use href="#mark"/></svg>`;
+const photo=p=>`<div class="ph">${p.photo?`<img src="${esc(p.photo)}" alt="${esc(p.name)}">`:mark()}<span class="big">${p.num}</span></div>`;
+
+function render(){
+  clearInterval(timer);
+  const h=location.hash.slice(1)||"inicio";
+  document.querySelectorAll(".links a").forEach(a=>a.classList.remove("on"));
+  if(h.startsWith("jogador-")){$("#l-plantel").classList.add("on");player(h.slice(8))}
+  else if(h==="plantel"){$("#l-plantel").classList.add("on");squad()}
+  else{$("#l-inicio").classList.add("on");home()}
+  window.scrollTo(0,0);
+}
+function home(){
+  const dt=new Date(match.when);
+  const lines=Array.from({length:7},(_,i)=>`<i style="top:${15+i*11}%;left:${10+(i*13)%60}%;animation-delay:${i*.45}s"></i>`).join("");
+  app.innerHTML=`<div class="hero"><div class="wrap">
+  <div class="stage"><div class="ring"></div><div class="ring r2"></div><div class="speed">${lines}</div>${mark()}</div>
+  <h1>FLY<span>ONE</span></h1><div class="badge">FUTEBOL 7</div>
+  <p>Velocidade, união e ambição. Uma equipa feita para voar em cada jogo.</p>
+  <div class="cta"><a href="#plantel" class="btn">Ver plantel</a><a class="btn wa" href="${WA}" target="_blank" rel="noopener">Falar connosco</a></div></div></div>
+  <section><div class="wrap"><div class="tag">Próximo jogo</div><h2>Dia de campo</h2>
+  <div class="match"><div class="teams"><div class="t">${match.home?"FLYONE":esc(match.opp)}</div><div class="vs">VS</div><div class="t">${match.home?esc(match.opp):"FLYONE"}</div></div>
+  <div class="info">${isNaN(dt)?"":dt.toLocaleDateString("pt-PT",{weekday:"long",day:"numeric",month:"long"})+" · "+dt.toLocaleTimeString("pt-PT",{hour:"2-digit",minute:"2-digit"})} · ${esc(match.venue)}</div>
+  <div id="cd"></div></div>
+  ${editing?`<div class="ed"><label>Adversário</label><input id="m-opp" value="${esc(match.opp)}"><label>Local</label><input id="m-venue" value="${esc(match.venue)}"><label>Data e hora</label><input id="m-when" type="datetime-local" value="${esc(match.when)}"><label>Jogamos em casa?</label><select id="m-home"><option value="1" ${match.home?"selected":""}>Sim</option><option value="0" ${match.home?"":"selected"}>Não</option></select><button class="btn" id="m-save">Guardar jogo</button></div>`:""}
+  </div></section>
+  <section class="alt"><div class="wrap"><div class="tag">Plantel</div><h2>A equipa</h2><div class="grid">${sorted().slice(0,4).map(card).join("")}</div>
+  <p style="margin-top:24px"><a href="#plantel" class="btn ghost">Ver os ${players.length} jogadores</a></p></div></section>`;
+  tick();timer=setInterval(tick,1000);
+  const s=$("#m-save");if(s)s.onclick=async()=>{
+    match={opp:$("#m-opp").value,venue:$("#m-venue").value,when:$("#m-when").value,home:$("#m-home").value=="1"};
+    await save("team/match",match);home()};
+}
+function tick(){
+  const el=$("#cd");if(!el)return;
+  const d=new Date(match.when)-Date.now();
+  if(isNaN(d)){el.innerHTML="";return}
+  if(d<=0){el.innerHTML=`<div class="live">${d>-6e6?"⚽ Jogo em curso":"Jogo terminado"}</div>`;return}
+  const v=[["Dias",Math.floor(d/864e5)],["Horas",Math.floor(d/36e5)%24],["Min",Math.floor(d/6e4)%60],["Seg",Math.floor(d/1e3)%60]];
+  el.innerHTML=`<div class="cd">${v.map(([l,n])=>`<div><b>${String(n).padStart(2,"0")}</b><small>${l}</small></div>`).join("")}</div>`;
+}
+function card(p){return `<a class="pc" href="#jogador-${p.num}">${photo(p)}<div class="pi"><div class="n">#${p.num}</div><h3>${esc(p.name)}</h3><p>${esc(p.pos||"Jogador")}</p></div></a>`}
+function squad(){app.innerHTML=`<section><div class="wrap"><div class="tag">Plantel · Futebol 7</div><h2>Os nossos jogadores</h2><div class="grid">${sorted().map(card).join("")}</div></div></section>`}
+function player(n){
+  const p=byNum(n);if(!p){app.innerHTML=`<section><div class="wrap">Jogador não encontrado. <a href="#plantel">Voltar</a></div></section>`;return}
+  const s=sorted(),i=s.findIndex(x=>x.num==p.num),pv=s[(i-1+s.length)%s.length],nx=s[(i+1)%s.length];
+  app.innerHTML=`<section><div class="wrap"><a class="back" href="#plantel">← Plantel</a>
+  <div class="prof"><div>${photo(p)}</div><div>
+  <div class="tag">#${p.num} · FLYONE</div><h1>${esc(p.name)}</h1>
+  <div class="stats"><div><b>${esc(p.pos||"—")}</b><small>Posição</small></div><div><b>${esc(p.age||"—")}</b><small>Idade</small></div><div><b>${esc(p.foot||"—")}</b><small>Pé</small></div></div>
+  <p style="color:var(--mute)">${esc(p.bio||"Perfil em actualização.")}</p>
+  ${p.gallery.length?`<div class="gal">${p.gallery.map(u=>`<img src="${esc(u)}" alt="">`).join("")}</div>`:""}
+  ${editing?`<div class="ed"><label>Nome</label><input id="e-name" value="${esc(p.name)}"><label>Posição</label><input id="e-pos" value="${esc(p.pos)}"><label>Idade</label><input id="e-age" value="${esc(p.age)}"><label>Pé preferido</label><input id="e-foot" value="${esc(p.foot)}"><label>Bio</label><textarea id="e-bio" rows="4">${esc(p.bio)}</textarea>
+  <label>Foto principal</label><input type="file" accept="image/*" id="e-photo"><label>Adicionar à galeria</label><input type="file" accept="image/*" id="e-gal" multiple><button class="btn" id="e-save">Guardar</button></div>`:""}
+  </div></div>
+  <div class="nav2"><a href="#jogador-${pv.num}">← #${pv.num} ${esc(pv.name)}</a><a href="#jogador-${nx.num}">#${nx.num} ${esc(nx.name)} →</a></div></div></section>`;
+  const sv=$("#e-save");if(sv)sv.onclick=async()=>{
+    sv.textContent="A guardar…";
+    try{
+      Object.assign(p,{name:$("#e-name").value,pos:$("#e-pos").value,age:$("#e-age").value,foot:$("#e-foot").value,bio:$("#e-bio").value});
+      const f=$("#e-photo").files[0];if(f&&assets)p.photo=(await assets.upload(f)).url;
+      for(const g of $("#e-gal").files)if(assets)p.gallery.push((await assets.upload(g)).url);
+      await save("players/p"+p.num,p);player(p.num);
+    }catch(e){sv.textContent="Erro — tenta de novo"}
+  };
+}
+async function save(path,data){if(db)await db.doc(path).set(data)}
+
+addEventListener("hashchange",render);render();
+
+// ====== Dados partilhados + modo editor (só para editores) ======
+(async()=>{
+  try{
+    const user=await claude.use("user");editor=(await user?.canEdit())||false;
+    db=await claude.use("db");assets=await claude.use("assets");
+    if(db){
+      db.doc("team/match").onSnapshot(s=>{if(s.exists&&!editing){match={...DEFAULT_MATCH,...s.data()};if(!location.hash||location.hash=="#inicio")render()}});
+      db.collection("players").onSnapshot(q=>{if(editing)return;q.docs.forEach(d=>{const p=byNum(d.data().num);if(p)Object.assign(p,{gallery:[],...d.data()})});render()});
+    }
+    if(editor&&db){const b=$("#editbtn");b.style.display="block";b.onclick=()=>{editing=!editing;b.textContent=editing?"✓ Sair do modo editor":"✎ Modo editor";render()}}
+  }catch(e){}
+})();
+</script>
+</body>
+</html>
